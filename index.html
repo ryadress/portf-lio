@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio SPA</title>
+<style>
+:root {
+  --bg:#0f1221;
+  --card:#151936;
+  --text:#e9ecf6;
+  --accent:#6c8cff;
+  --muted:#9aa3b2;
+  --radius:12px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:Inter, system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+a{text-decoration:none;color:var(--accent);}
+header{
+  padding:16px 32px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--card);
+}
+header h1{margin:0;}
+nav a{margin-left:24px; cursor:pointer;}
+section{padding:32px;}
+.about, .contact{display:flex; gap:24px; flex-wrap:wrap;}
+.about img, .contact img{border-radius:50%; width:150px; height:150px; object-fit:cover;}
+.projects{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px;}
+.project-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:16px;
+  display:flex; flex-direction:column; align-items:center;
+  text-align:center;
+  transition: transform .2s;
+  cursor:pointer;
+}
+.project-card:hover{transform:translateY(-5px);}
+.project-card img{
+  width:100%; border-radius:var(--radius); max-height:180px; object-fit:cover; margin-bottom:12px;
+}
+.project-card h3{margin:8px 0;}
+footer{
+  background:var(--card);
+  padding:16px 32px;
+  text-align:center;
+  margin-top:32px;
+}
+input, textarea, button{
+  width:100%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #333;
+  background:rgba(255,255,255,.05); color:var(--text);
+}
+button{background:var(--accent); border:none; cursor:pointer;}
+#project-detail{
+  display:none;
+  margin-top:32px;
+  background:var(--card);
+  padding:24px;
+  border-radius:var(--radius);
+}
+#back-btn{
+  background:#444; color:#fff; padding:8px 16px; border:none; border-radius:8px; cursor:pointer;
+  margin-bottom:16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Meu Portfólio</h1>
+  <nav>
+    <a href="#about" onclick="showSection('about')">Sobre</a>
+    <a href="#projects" onclick="showSection('projects')">Projetos</a>
+    <a href="#contact" onclick="showSection('contact')">Contato</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>Sobre Mim</h2>
+  <div class="about">
+    <img src="./image/20250821_0026_Programador com Óculos e Fone_remix_01k35aghw6edwaw5z9fw48c501.png" alt="Avatar">
+    <div>
+      <p>Sou desenvolvedor front-end, apaixonado por criar interfaces modernas e responsivas. Gosto de projetos que combinam UX/UI e tecnologia.</p>
+      <p>Principais skills: HTML, CSS, JavaScript, React, SPA, consumo de APIs, design responsivo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projetos</h2>
+  <div class="projects">
+    <div class="project-card" onclick="showDetail(
+        'Landing Page Responsiva',
+        'HTML, CSS puro, design responsivo e layout moderno.',
+        'https://github.com/ryadress/landing-page-responsiva',
+        'https://landing-page-responsiva-three.vercel.app/'
+    )">
+      <img src="./image/landing pading.png" alt="Landing Page">
+      <h3>Landing Page Responsiva</h3>
+    </div>
+
+    <div class="project-card" onclick="showDetail(
+        'To-do List Interativa',
+        'JS puro, LocalStorage, adicionar/editar/remover tarefas.',
+        'https://github.com/ryadress/To-Do-List',
+        'https://to-do-list-gamma-ten-12.vercel.app/'
+    )">
+      <img src="./image/lista de terefas.png" alt="To-do List">
+      <h3>To-do List Interativa</h3>
+    </div>
+
+    <div class="project-card" onclick="showDetail(
+        'Dashboard SPA Financeiro',
+        'SPA com Dashboard, Cartões, Contas, Investimentos e Configurações.',
+        'https://github.com/ryadress/Dashboard-SPA-Financeiro',
+        'https://dashboard-spa-financeiro.vercel.app/'
+    )">
+      <img src="./image/dashboard.png" alt="Dashboard SPA Financeiro">
+      <h3>Dashboard SPA Financeiro</h3>
+    </div>
+
+    <div class="project-card" onclick="showDetail(
+        'App de Consumo de API',
+        'Consome API pública, exibe resultados dinâmicos e trata estados.',
+        'https://github.com/ryadress/App-de-Consumo-de-API',
+        'https://app-de-consumo-de-api.vercel.app'
+    )">
+      <img src="./image/buscador de filmes.png" alt="App API">
+      <h3>App de Consumo de API</h3>
+    </div>
+
+    <div class="project-card" onclick="showDetail(
+        'E-commerce / Sistema Completo',
+        'Produtos, carrinho, checkout, dark mode, SPA completa.',
+        'https://github.com/ryadress/E-commerce-ou-Sistema-Completo',
+        'https://e-commerce-ou-sistema-completo.vercel.app'
+    )">
+      <img src="./image/e-commerce.png" alt="E-commerce">
+      <h3>E-commerce / Sistema Completo</h3>
+    </div>
+  </div>
+
+  <div id="project-detail">
+    <button id="back-btn" onclick="hideDetail()">⬅ Voltar</button>
+    <h3 id="detail-title"></h3>
+    <p id="detail-desc"></p>
+    <p id="detail-links"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contato</h2>
+  <div class="contact">
+    <form>
+      <input type="text" placeholder="Nome">
+      <input type="email" placeholder="Email">
+      <textarea rows="4" placeholder="Mensagem"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+    <div>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/ryan-silva-desenvolvedor-front-end/">Ryan silva linkedin </a></p>
+      <p>GitHub: <a href="https://github.com/ryadress">Ryan silva Github </a></p>
+      <p>Email: <a href="mailto:ryanalvessilva2004@gmail.com">Ryan silva Email</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Meu Portfólio | Todos os direitos reservados
+</footer>
+
+<script>
+function showSection(id){
+  document.getElementById('about').style.display='none';
+  document.getElementById('projects').style.display='none';
+  document.getElementById('contact').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+
+function showDetail(title, desc, github, demo){
+  document.querySelector('.projects').style.display='none';
+  const detail = document.getElementById('project-detail');
+  detail.style.display='block';
+  document.getElementById('detail-title').innerText = title;
+  document.getElementById('detail-desc').innerText = desc;
+
+  // Links atualizados dinamicamente
+  document.getElementById('detail-links').innerHTML = `
+    <a href="${github}" target="_blank">GitHub</a> | 
+    <a href="${demo}" target="_blank">Demo</a>
+  `;
+}
+
+function hideDetail(){
+  document.getElementById('project-detail').style.display='none';
+  document.querySelector('.projects').style.display='grid';
+}
+
+// Inicializa mostrando "Sobre"
+showSection('about');
+</script>
+
+</body>
+</html>
